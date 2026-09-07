@@ -570,6 +570,14 @@
 </footer>
 
 <script>
+  // Always load at the top. The browser's default scroll restoration
+  // ('auto') would otherwise return visitors to their previous scroll
+  // position — which, since every CTA points to the apply form at the
+  // bottom, lands the page on the signup form on reload.
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
   // scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
