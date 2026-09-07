@@ -578,6 +578,24 @@
     history.scrollRestoration = 'manual';
   }
 
+  // Mobile Safari hardening: on first load, if the URL carries a hash
+  // (e.g. a shared/pasted link ending in #apply, or a restored tab),
+  // strip it before the browser's native anchor-scroll can jump to the
+  // form. This runs once during initial parse, so in-page anchor taps
+  // made later (e.g. "Apply to Perform" -> #apply) still jump normally.
+  if (location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  // Mobile Safari hardening: bfcache restores (Back/Forward, or
+  // reopening a previously-visited tab) replay the page with its old
+  // scroll position without re-running load logic. Force back to the top.
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted) {
+      window.scrollTo(0, 0);
+    }
+  });
+
   // scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
