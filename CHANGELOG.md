@@ -6,6 +6,10 @@ MINOR = new feature, PATCH = bug fix / technical fix.
 > Versions locked 2026-10-08. Clean run = a test model signup that goes through (3 in a row);
 > test data removed afterwards.
 
+> **FINAL / legacy.** This version line closed on 2026-10-26 at v1.0.2. The page moved unchanged
+> into the LongNights24 Site (one version line, starting at v1.0.0, in the ln24-mail-engine repo)
+> and is served at https://longnights24.vercel.app/rankings. This project now only redirects there.
+
 ## [1.0.2] — 2026-09-07
 ### Fixed
 - Page loaded scrolled down to the signup form instead of the top; hardened against mobile
